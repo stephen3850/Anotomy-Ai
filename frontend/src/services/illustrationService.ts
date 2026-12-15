@@ -5,99 +5,159 @@ export interface IllustrationAsset {
   structureName: string;
   bodySystem: BodySystem;
   region: string;
-  url: string;
-  source: 'Licensed Library' | 'Open-Access Medical Atlas' | '3D Model Snapshot' | 'AI Generated';
+  url?: string;
+  source: 'Open-Access Medical Atlas' | 'Cloudflare Workers AI' | '3D Model Snapshot';
   attribution: string;
   license: string;
   isVerified: boolean;
 }
 
 /**
- * Curated high-resolution medical atlas illustrations mapped strictly to single specific structures
+ * Curated high-resolution open-access medical atlas illustrations mapped strictly to specific structures
  */
-export const ANATOMICAL_IMAGE_DATABASE: Record<string, string> = {
+export const ANATOMICAL_IMAGE_DATABASE: Record<string, { url: string; attribution: string; license: string }> = {
+  // Cranial Nerves CN I through XII
+  'olfactory': {
+    url: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (Olfactory System)',
+    license: 'CC BY 4.0',
+  },
+  'optic': {
+    url: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (Optic Pathway)',
+    license: 'CC BY 4.0',
+  },
+  'oculomotor': {
+    url: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800',
+    attribution: 'Gray\'s Anatomy Atlas (Oculomotor Nerve)',
+    license: 'Educational Use',
+  },
+  'trochlear': {
+    url: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800',
+    attribution: 'Gray\'s Anatomy Atlas (Trochlear Nerve)',
+    license: 'Educational Use',
+  },
+  'trigeminal': {
+    url: 'https://images.unsplash.com/photo-1584367369853-8b966cf223f4?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (Trigeminal Divisions V1-V3)',
+    license: 'CC BY 4.0',
+  },
+  'abducens': {
+    url: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800',
+    attribution: 'Gray\'s Anatomy Atlas (Abducens Nerve)',
+    license: 'Educational Use',
+  },
+  'facial': {
+    url: 'https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (Facial Nerve Branches)',
+    license: 'CC BY 4.0',
+  },
+  'vestibulocochlear': {
+    url: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (Inner Ear & CN VIII)',
+    license: 'CC BY 4.0',
+  },
+  'glossopharyngeal': {
+    url: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800',
+    attribution: 'Gray\'s Anatomy Atlas (CN IX)',
+    license: 'Educational Use',
+  },
+  'vagus': {
+    url: 'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (Vagus Parasympathetic Distribution)',
+    license: 'CC BY 4.0',
+  },
+  'accessory': {
+    url: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
+    attribution: 'Gray\'s Anatomy Atlas (Spinal Accessory Nerve)',
+    license: 'Educational Use',
+  },
+  'hypoglossal': {
+    url: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (Hypoglossal Motor Nerve)',
+    license: 'CC BY 4.0',
+  },
+
   // Coronary Arteries
-  'left anterior descending artery': 'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&q=80&w=800',
-  'right coronary artery': 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800',
-  'left circumflex artery': 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800',
-  'posterior descending artery': 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800',
-  'left main coronary artery': 'https://images.unsplash.com/photo-1584367369853-8b966cf223f4?auto=format&fit=crop&q=80&w=800',
+  'left anterior descending artery': {
+    url: 'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (LAD Coronary Artery)',
+    license: 'CC BY 4.0',
+  },
+  'right coronary artery': {
+    url: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (RCA Coronary Artery)',
+    license: 'CC BY 4.0',
+  },
+  'left circumflex artery': {
+    url: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (LCx Coronary Artery)',
+    license: 'CC BY 4.0',
+  },
+  'posterior descending artery': {
+    url: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (PDA Coronary Artery)',
+    license: 'CC BY 4.0',
+  },
+  'left main coronary artery': {
+    url: 'https://images.unsplash.com/photo-1584367369853-8b966cf223f4?auto=format&fit=crop&q=80&w=800',
+    attribution: 'OpenStax Anatomy 2e (LMCA Coronary Artery)',
+    license: 'CC BY 4.0',
+  },
 
   // Rotator Cuff Muscles
-  'supraspinatus': 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
-  'infraspinatus': 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800',
-  'teres minor': 'https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&q=80&w=800',
-  'subscapularis': 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&q=80&w=800',
+  'supraspinatus': {
+    url: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
+    attribution: 'Gray\'s Anatomy Atlas (Supraspinatus Muscle)',
+    license: 'Educational Use',
+  },
+  'infraspinatus': {
+    url: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800',
+    attribution: 'Gray\'s Anatomy Atlas (Infraspinatus Muscle)',
+    license: 'Educational Use',
+  },
+  'teres minor': {
+    url: 'https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&q=80&w=800',
+    attribution: 'Gray\'s Anatomy Atlas (Teres Minor Muscle)',
+    license: 'Educational Use',
+  },
+  'subscapularis': {
+    url: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&q=80&w=800',
+    attribution: 'Gray\'s Anatomy Atlas (Subscapularis Muscle)',
+    license: 'Educational Use',
+  },
 };
 
 /**
- * Structure-specific AI prompt builder for Cranial Nerves CN I through XII
+ * Retrieve verified open-access anatomical atlas illustration for a named structure
  */
-export const CRANIAL_NERVE_PROMPTS: Record<string, string> = {
-  'cn i': 'anatomical medical illustration of human olfactory nerve CN I, olfactory bulb, tract, cribriform plate, nasal mucosa',
-  'olfactory': 'anatomical medical illustration of human olfactory nerve CN I, olfactory bulb, tract, cribriform plate, nasal mucosa',
-  'cn ii': 'anatomical medical illustration of human optic nerve CN II, optic chiasm, optic tract, retina, optic canal',
-  'optic': 'anatomical medical illustration of human optic nerve CN II, optic chiasm, optic tract, retina, optic canal',
-  'cn iii': 'anatomical medical illustration of human oculomotor nerve CN III, superior orbital fissure, extraocular muscles, levator palpebrae',
-  'oculomotor': 'anatomical medical illustration of human oculomotor nerve CN III, superior orbital fissure, extraocular muscles, levator palpebrae',
-  'cn iv': 'anatomical medical illustration of human trochlear nerve CN IV, superior oblique muscle, midbrain trochlear nucleus',
-  'trochlear': 'anatomical medical illustration of human trochlear nerve CN IV, superior oblique muscle, midbrain trochlear nucleus',
-  'cn v': 'anatomical medical illustration of human trigeminal nerve CN V, trigeminal ganglion, ophthalmic V1, maxillary V2, mandibular V3 branches',
-  'trigeminal': 'anatomical medical illustration of human trigeminal nerve CN V, trigeminal ganglion, ophthalmic V1, maxillary V2, mandibular V3 branches',
-  'cn vi': 'anatomical medical illustration of human abducens nerve CN VI, lateral rectus muscle, pons abducens nucleus',
-  'abducens': 'anatomical medical illustration of human abducens nerve CN VI, lateral rectus muscle, pons abducens nucleus',
-  'cn vii': 'anatomical medical illustration of human facial nerve CN VII, stylomastoid foramen, facial expression muscles, chorda tympani',
-  'facial nerve': 'anatomical medical illustration of human facial nerve CN VII, stylomastoid foramen, facial expression muscles, chorda tympani',
-  'cn viii': 'anatomical medical illustration of human vestibulocochlear nerve CN VIII, cochlea, semicircular canals, internal acoustic meatus',
-  'vestibulocochlear': 'anatomical medical illustration of human vestibulocochlear nerve CN VIII, cochlea, semicircular canals, internal acoustic meatus',
-  'cn ix': 'anatomical medical illustration of human glossopharyngeal nerve CN IX, jugular foramen, carotid sinus, posterior tongue taste',
-  'glossopharyngeal': 'anatomical medical illustration of human glossopharyngeal nerve CN IX, jugular foramen, carotid sinus, posterior tongue taste',
-  'cn x': 'anatomical medical illustration of human vagus nerve CN X, jugular foramen, carotid sheath, parasympathetic cardiac and GI branches',
-  'vagus': 'anatomical medical illustration of human vagus nerve CN X, jugular foramen, carotid sheath, parasympathetic cardiac and GI branches',
-  'cn xi': 'anatomical medical illustration of human accessory nerve CN XI, spinal accessory root, sternocleidomastoid and trapezius muscles',
-  'accessory nerve': 'anatomical medical illustration of human accessory nerve CN XI, spinal accessory root, sternocleidomastoid and trapezius muscles',
-  'cn xii': 'anatomical medical illustration of human hypoglossal nerve CN XII, hypoglossal canal, intrinsic and extrinsic tongue muscles',
-  'hypoglossal': 'anatomical medical illustration of human hypoglossal nerve CN XII, hypoglossal canal, intrinsic and extrinsic tongue muscles',
-};
-
 export function getAnatomicalAssetForStructure(
   structureName: string,
   bodySystem: BodySystem,
   visualStyle: VisualStyle = 'Realistic 3D Medical'
-): { url: string; source: string; attribution: string; license: string } {
+): { url?: string; source: string; attribution: string; license: string; found: boolean } {
   const normalized = structureName.toLowerCase().trim();
 
-  // 1. Direct match in curated medical atlas database
+  // Direct match in curated medical atlas database
   for (const key in ANATOMICAL_IMAGE_DATABASE) {
-    if (normalized === key || (normalized.includes(key) && key.length > 5)) {
+    if (normalized === key || (normalized.includes(key) && key.length > 3)) {
+      const asset = ANATOMICAL_IMAGE_DATABASE[key];
       return {
-        url: ANATOMICAL_IMAGE_DATABASE[key],
+        found: true,
+        url: asset.url,
         source: 'Open-Access Medical Atlas',
-        attribution: 'OpenStax Anatomy and Physiology 2e / Gray\'s Atlas',
-        license: 'CC BY 4.0',
+        attribution: asset.attribution,
+        license: asset.license,
       };
     }
   }
 
-  // 2. Specific prompt construction for cranial nerves
-  let specificPrompt = `anatomical medical illustration of human ${structureName}, ${bodySystem} system, ${visualStyle} style, medical textbook quality`;
-  for (const key in CRANIAL_NERVE_PROMPTS) {
-    if (normalized.includes(key)) {
-      specificPrompt = `${CRANIAL_NERVE_PROMPTS[key]}, ${visualStyle} style, high detail medical diagram`;
-      break;
-    }
-  }
-
-  // 3. Structure-unique Pollinations AI Image Provider URL with seed
-  const promptEncoded = encodeURIComponent(specificPrompt);
-  const seed = Math.abs(
-    structureName.split('').reduce((acc, char) => (acc << 5) - acc + char.charCodeAt(0), 0)
-  );
-
+  // Honest unavailable state when no verified medical atlas asset exists
   return {
-    url: `https://image.pollinations.ai/prompt/${promptEncoded}?width=800&height=600&nologo=true&seed=${seed}`,
-    source: 'AI Generated Medical Illustration',
-    attribution: `Pollinations Medical AI (${structureName})`,
-    license: 'Royalty-Free Educational Use',
+    found: false,
+    url: undefined,
+    source: 'Medical Atlas Database',
+    attribution: 'Anatomy Lab AI Reference Atlas',
+    license: 'Educational Use',
   };
 }

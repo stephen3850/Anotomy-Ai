@@ -81,31 +81,33 @@ class AIProviderManager {
             // 2. AnatomyAssetProvider atlas
             if (!$imageUrl) {
                 $asset = $this->assetProvider->getAssetForStructure($name);
-                $imageUrl = $asset['url'];
-                $imageSource = $asset['attribution'];
-                $license = $asset['license'];
+                if ($asset['found'] && !empty($asset['url'])) {
+                    $imageUrl = $asset['url'];
+                    $imageSource = $asset['attribution'];
+                    $license = $asset['license'];
+                }
             }
 
-            // 3. STRICT DUPLICATE DETECTION & RESOLUTION
-            if (isset($assignedUrls[$imageUrl])) {
-                $seed = abs(crc32($name . '_' . $index));
-                $encodedPrompt = urlencode("anatomical medical illustration of human $name, $system system, $style style, high detail");
-                $imageUrl = "https://image.pollinations.ai/prompt/{$encodedPrompt}?width=800&height=600&nologo=true&seed={$seed}";
-                $imageSource = "AI Generated Medical Illustration ($name)";
+            // 3. STRICT DUPLICATE DETECTION
+            if ($imageUrl && isset($assignedUrls[$imageUrl])) {
+                // Do not assign duplicate images to different structures
+                $imageUrl = null;
             }
 
-            $assignedUrls[$imageUrl] = true;
+            if ($imageUrl) {
+                $assignedUrls[$imageUrl] = true;
+            }
 
             $card['id'] = 'card-' . time() . '-' . ($index + 1);
             $card['title'] = $name;
             $card['anatomicalName'] = $name;
             $card['imageUrl'] = $imageUrl;
-            $card['imageAltText'] = "Anatomical diagram of $name";
-            $card['imageSource'] = $imageSource;
-            $card['imageLicense'] = $license;
+            $card['imageAltText'] = $imageUrl ? "Anatomical diagram of $name" : null;
+            $card['imageSource'] = $imageUrl ? $imageSource : null;
+            $card['imageLicense'] = $imageUrl ? $license : null;
             $card['illustrationStyle'] = $style;
             $card['reviewStatus'] = 'AI Generated (Unreviewed)';
-            $card['imageValidationStatus'] = 'Verified Unique Visual Asset';
+            $card['imageValidationStatus'] = $imageUrl ? 'Verified Unique Visual Asset' : 'Illustration Unavailable';
 
             $processedCards[] = $card;
         }

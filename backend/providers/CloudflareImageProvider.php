@@ -1,6 +1,7 @@
 <?php
 /**
  * Cloudflare Workers AI Image Generation Provider (Flux-1 Schnell Model)
+ * Enforces Strict Binary Image Validation & Rejects HTML/JSON Error Responses
  */
 class CloudflareImageProvider {
     private string $accountId;
@@ -24,7 +25,7 @@ class CloudflareImageProvider {
 
         $url = "https://api.cloudflare.com/client/v4/accounts/" . $this->accountId . "/ai/run/" . $this->model;
         $payload = [
-            "prompt" => $prompt,
+            "prompt" => "Medical anatomy textbook illustration of $prompt, clear anatomical detail, clean light background",
             "num_steps" => 4
         ];
 
@@ -42,16 +43,23 @@ class CloudflareImageProvider {
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
 
-        if ($httpCode === 200 && $imageBytes) {
-            $filename = "cf_img_" . md5($prompt) . ".png";
-            $storageDir = __DIR__ . "/../../storage/images/";
+        // Strict Validation: HTTP 200, size > 1KB, and valid PNG/JPEG magic bytes
+        if ($httpCode === 200 && $imageBytes && strlen($imageBytes) > 1024) {
+            $isPng = (substr($imageBytes, 0, 8) === "\x89PNG\r\n\x1a\n");
+            $isJpeg = (substr($imageBytes, 0, 3) === "\xFF\xD8\xFF");
 
-            if (!file_exists($storageDir)) {
-                mkdir($storageDir, 0755, true);
+            if ($isPng || $isJpeg) {
+                $ext = $isPng ? '.png' : '.jpg';
+                $filename = "cf_img_" . md5($prompt) . $ext;
+                $storageDir = __DIR__ . "/../../storage/images/";
+
+                if (!file_exists($storageDir)) {
+                    mkdir($storageDir, 0755, true);
+                }
+
+                file_put_contents($storageDir . $filename, $imageBytes);
+                return "/storage/images/" . $filename;
             }
-
-            file_put_contents($storageDir . $filename, $imageBytes);
-            return "/storage/images/" . $filename;
         }
 
         return null;

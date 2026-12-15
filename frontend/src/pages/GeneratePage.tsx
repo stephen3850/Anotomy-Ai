@@ -16,6 +16,7 @@ import {
   Download,
   Eye,
   Image as ImageIcon,
+  RefreshCw,
 } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import { useFlashcardStore } from '../stores/useFlashcardStore';
@@ -138,7 +139,7 @@ export const GeneratePage: React.FC = () => {
       setGenerationStage('Stage 3/5: Generating unique questions & answers...');
       await new Promise((resolve) => setTimeout(resolve, 300));
 
-      setGenerationStage('Stage 4/5: Generating anatomical visual illustrations...');
+      setGenerationStage('Stage 4/5: Validating anatomical visual illustrations...');
       const newDeck = await generateFlashcardDeck(updatedConfig);
 
       setGenerationStage('Stage 5/5: Assembling visual flashcards & saving...');
@@ -151,6 +152,8 @@ export const GeneratePage: React.FC = () => {
       setIsGenerating(false);
     }
   };
+
+  const readyDiagramsCount = generatedResultDeck?.cards.filter((c) => c.imageUrl).length || 0;
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
@@ -439,7 +442,9 @@ export const GeneratePage: React.FC = () => {
             <div>
               <span className="text-xs font-extrabold uppercase tracking-widest text-teal-700">Generation Complete</span>
               <h2 className="text-2xl font-extrabold text-textPrimary">{generatedResultDeck.title}</h2>
-              <p className="text-xs text-textSecondary">{generatedResultDeck.cardCount} Visual Flashcards Generated • {generatedResultDeck.bodySystem} System • {visualStyle}</p>
+              <p className="text-xs text-textSecondary">
+                {generatedResultDeck.cardCount} Flashcards Generated • {readyDiagramsCount}/{generatedResultDeck.cardCount} Visual Diagrams Ready • {generatedResultDeck.bodySystem} System
+              </p>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -463,35 +468,47 @@ export const GeneratePage: React.FC = () => {
           {/* Cards Visual Preview Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {generatedResultDeck.cards.map((card, idx) => (
-              <div key={card.id} className="bg-pageBg border border-borderLight p-5 rounded-2xl space-y-3 text-xs shadow-sm hover:border-teal-400 transition">
-                <div className="flex items-center justify-between text-textSecondary border-b border-borderLight pb-2">
-                  <span className="font-bold text-teal-700">Card #{idx + 1}</span>
-                  <span className="bg-teal-50 border border-teal-200 text-teal-700 text-[10px] font-extrabold px-2 py-0.5 rounded">{card.difficulty}</span>
-                </div>
+              <div key={card.id} className="bg-pageBg border border-borderLight p-5 rounded-2xl space-y-3 text-xs shadow-sm hover:border-teal-400 transition flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-textSecondary border-b border-borderLight pb-2">
+                    <span className="font-bold text-teal-700">Card #{idx + 1}</span>
+                    <span className="bg-teal-50 border border-teal-200 text-teal-700 text-[10px] font-extrabold px-2 py-0.5 rounded">{card.difficulty}</span>
+                  </div>
 
-                {/* Large Anatomical Image */}
-                {card.imageUrl ? (
-                  <div className="w-full h-44 rounded-xl overflow-hidden border border-borderLight bg-white relative group">
-                    <img
-                      src={card.imageUrl}
-                      alt={card.imageAltText || card.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                    />
-                    <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-md text-teal-800 text-[10px] font-extrabold px-2 py-0.5 rounded border border-teal-200 flex items-center space-x-1">
-                      <ImageIcon className="w-3 h-3 text-teal-600" />
-                      <span>{card.title}</span>
+                  {/* Large Anatomical Image or Honest Unavailable State */}
+                  {card.imageUrl ? (
+                    <div className="w-full h-44 rounded-xl overflow-hidden border border-borderLight bg-white relative group">
+                      <img
+                        src={card.imageUrl}
+                        alt={card.imageAltText || card.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                      />
+                      <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-md text-teal-800 text-[10px] font-extrabold px-2 py-0.5 rounded border border-teal-200 flex items-center space-x-1">
+                        <ImageIcon className="w-3 h-3 text-teal-600" />
+                        <span>{card.title}</span>
+                      </div>
                     </div>
-                  </div>
-                ) : (
-                  <div className="w-full h-32 rounded-xl border border-dashed border-borderLight bg-white flex flex-col items-center justify-center space-y-1 text-textSecondary">
-                    <ImageIcon className="w-6 h-6 text-teal-600" />
-                    <span className="text-[11px]">Diagram: {card.title}</span>
-                  </div>
-                )}
+                  ) : (
+                    <div className="w-full h-36 rounded-xl border border-dashed border-amber-300 bg-amber-50/50 p-4 flex flex-col items-center justify-center space-y-2 text-center text-amber-900">
+                      <ImageIcon className="w-6 h-6 text-amber-600" />
+                      <div>
+                        <span className="text-xs font-bold block">Illustration Unavailable</span>
+                        <span className="text-[10px] text-amber-700 block">No verified atlas diagram for {card.title}</span>
+                      </div>
+                      <button
+                        onClick={() => alert(`Retrying image generation for ${card.title}...`)}
+                        className="text-[10px] bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-lg transition flex items-center space-x-1"
+                      >
+                        <RefreshCw className="w-3 h-3" />
+                        <span>Retry Illustration</span>
+                      </button>
+                    </div>
+                  )}
 
-                <div>
-                  <h3 className="font-extrabold text-textPrimary text-sm">{card.question}</h3>
-                  <p className="text-textSecondary mt-1 leading-relaxed line-clamp-2"><strong>A:</strong> {card.answer}</p>
+                  <div>
+                    <h3 className="font-extrabold text-textPrimary text-sm">{card.question}</h3>
+                    <p className="text-textSecondary mt-1 leading-relaxed line-clamp-2"><strong>A:</strong> {card.answer}</p>
+                  </div>
                 </div>
               </div>
             ))}
