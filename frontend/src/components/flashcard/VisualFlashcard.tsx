@@ -1,5 +1,5 @@
-import React from 'react';
-import { RotateCw, Volume2, Bookmark, Heart, ShieldCheck, AlertTriangle } from 'lucide-react';
+import React, { useState } from 'react';
+import { RotateCw, Volume2, Bookmark, Heart, ShieldCheck, AlertTriangle, Image as ImageIcon } from 'lucide-react';
 import { Flashcard } from '../../types';
 
 interface VisualFlashcardProps {
@@ -19,6 +19,8 @@ export const VisualFlashcard: React.FC<VisualFlashcardProps> = ({
   totalCards,
   onReportIssue,
 }) => {
+  const [imageError, setImageError] = useState(false);
+
   return (
     <div
       onClick={onFlip}
@@ -52,16 +54,23 @@ export const VisualFlashcard: React.FC<VisualFlashcardProps> = ({
         {!isFlipped ? (
           /* FRONT SIDE */
           <div className="space-y-4 text-center">
-            {card.imageUrl && (
-              <div className="w-full max-w-sm h-48 mx-auto rounded-2xl overflow-hidden border border-borderLight shadow-sm relative group bg-pageBg">
+            {card.imageUrl && !imageError ? (
+              <div className="w-full max-w-sm h-52 mx-auto rounded-2xl overflow-hidden border border-borderLight shadow-sm relative group bg-white p-3 flex items-center justify-center">
                 <img
                   src={card.imageUrl}
                   alt={card.imageAltText || card.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  onError={() => setImageError(true)}
+                  className="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
                 />
-                <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-md text-teal-700 text-[10px] font-extrabold px-2.5 py-1 rounded-md border border-teal-200">
+                <div className="absolute top-2 right-2 bg-white/95 backdrop-blur-md text-teal-800 text-[10px] font-extrabold px-2.5 py-1 rounded-md border border-teal-200 shadow-xs">
                   Target: {card.title}
                 </div>
+              </div>
+            ) : (
+              <div className="w-full max-w-sm h-36 mx-auto rounded-2xl border border-dashed border-amber-300 bg-amber-50/40 p-4 flex flex-col items-center justify-center space-y-1 text-amber-900 text-xs">
+                <ImageIcon className="w-6 h-6 text-amber-600" />
+                <span className="font-bold">Anatomical Diagram: {card.title}</span>
+                <span className="text-[10px] text-amber-700">Medical Atlas Illustration</span>
               </div>
             )}
 

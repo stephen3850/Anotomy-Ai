@@ -33,7 +33,7 @@ export const GeneratePage: React.FC = () => {
     searchParams.get('system') || 'Auto-detect System'
   );
   const [anatomicalRegion, setAnatomicalRegion] = useState('');
-  const [cardCount, setCardCount] = useState<number>(10);
+  const [cardCount, setCardCount] = useState<number>(5);
   const [difficulty, setDifficulty] = useState<DifficultyLevel>('Intermediate');
   const [targetAudience, setTargetAudience] = useState('Medical & Nursing Students');
   const [questionFormat, setQuestionFormat] = useState<QuestionType>('Anatomical Identification');
@@ -47,6 +47,7 @@ export const GeneratePage: React.FC = () => {
   const [generationStage, setGenerationStage] = useState<string>('');
   const [generationError, setGenerationError] = useState<string | null>(null);
   const [generatedResultDeck, setGeneratedResultDeck] = useState<Deck | null>(null);
+  const [failedImageCards, setFailedImageCards] = useState<Record<string, boolean>>({});
 
   const popularTopics = [
     'Brachial Plexus',
@@ -108,6 +109,7 @@ export const GeneratePage: React.FC = () => {
     setIsGenerating(true);
     setGenerationError(null);
     setGeneratedResultDeck(null);
+    setFailedImageCards({});
 
     setGenerationStage('Stage 1/5: Analyzing anatomy topic...');
 
@@ -153,7 +155,7 @@ export const GeneratePage: React.FC = () => {
     }
   };
 
-  const readyDiagramsCount = generatedResultDeck?.cards.filter((c) => c.imageUrl).length || 0;
+  const readyDiagramsCount = generatedResultDeck?.cards.filter((c) => c.imageUrl && !failedImageCards[c.id]).length || 0;
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
@@ -443,7 +445,7 @@ export const GeneratePage: React.FC = () => {
               <span className="text-xs font-extrabold uppercase tracking-widest text-teal-700">Generation Complete</span>
               <h2 className="text-2xl font-extrabold text-textPrimary">{generatedResultDeck.title}</h2>
               <p className="text-xs text-textSecondary">
-                {generatedResultDeck.cardCount} Flashcards Generated • {readyDiagramsCount}/{generatedResultDeck.cardCount} Visual Diagrams Ready • {generatedResultDeck.bodySystem} System
+                {generatedResultDeck.cardCount} Flashcards Requested & Generated • {readyDiagramsCount}/{generatedResultDeck.cardCount} Visual Diagrams Ready • {generatedResultDeck.bodySystem} System
               </p>
             </div>
 
@@ -453,7 +455,7 @@ export const GeneratePage: React.FC = () => {
                 className="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition flex items-center space-x-1"
               >
                 <BookOpen className="w-4 h-4" />
-                <span>Start Studying</span>
+                <span>Start Studying ({generatedResultDeck.cards.length} Cards)</span>
               </Link>
               <Link
                 to={`/studio?cardId=${generatedResultDeck.cards[0]?.id}`}
@@ -471,19 +473,22 @@ export const GeneratePage: React.FC = () => {
               <div key={card.id} className="bg-pageBg border border-borderLight p-5 rounded-2xl space-y-3 text-xs shadow-sm hover:border-teal-400 transition flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-textSecondary border-b border-borderLight pb-2">
-                    <span className="font-bold text-teal-700">Card #{idx + 1}</span>
+                    <span className="font-bold text-teal-700">Card #{idx + 1} of {generatedResultDeck.cards.length}</span>
                     <span className="bg-teal-50 border border-teal-200 text-teal-700 text-[10px] font-extrabold px-2 py-0.5 rounded">{card.difficulty}</span>
                   </div>
 
                   {/* Large Anatomical Image or Honest Unavailable State */}
-                  {card.imageUrl ? (
-                    <div className="w-full h-44 rounded-xl overflow-hidden border border-borderLight bg-white relative group">
+                  {card.imageUrl && !failedImageCards[card.id] ? (
+                    <div className="w-full h-48 rounded-xl overflow-hidden border border-borderLight bg-white p-3 flex items-center justify-center relative group">
                       <img
                         src={card.imageUrl}
                         alt={card.imageAltText || card.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                        onError={() => {
+                          setFailedImageCards((prev) => ({ ...prev, [card.id]: true }));
+                        }}
+                        className="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
                       />
-                      <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-md text-teal-800 text-[10px] font-extrabold px-2 py-0.5 rounded border border-teal-200 flex items-center space-x-1">
+                      <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-md text-teal-800 text-[10px] font-extrabold px-2 py-0.5 rounded border border-teal-200 flex items-center space-x-1 shadow-xs">
                         <ImageIcon className="w-3 h-3 text-teal-600" />
                         <span>{card.title}</span>
                       </div>
@@ -496,8 +501,11 @@ export const GeneratePage: React.FC = () => {
                         <span className="text-[10px] text-amber-700 block">No verified atlas diagram for {card.title}</span>
                       </div>
                       <button
-                        onClick={() => alert(`Retrying image generation for ${card.title}...`)}
-                        className="text-[10px] bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-lg transition flex items-center space-x-1"
+                        onClick={() => {
+                          setFailedImageCards((prev) => ({ ...prev, [card.id]: false }));
+                          alert(`Retrying image retrieval for ${card.title}...`);
+                        }}
+                        className="text-[10px] bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-lg transition flex items-center space-x-1 shadow-2xs"
                       >
                         <RefreshCw className="w-3 h-3" />
                         <span>Retry Illustration</span>
