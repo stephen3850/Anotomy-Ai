@@ -140,7 +140,7 @@ export const Navbar: React.FC = () => {
             Login
           </Link>
           <Link
-            to="/generate"
+            to="/get-started"
             className="bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-md transition flex items-center space-x-2"
           >
             <Sparkles className="w-4 h-4 text-white" />
@@ -184,7 +184,7 @@ export const Navbar: React.FC = () => {
 
           <div className="pt-4 border-t border-borderLight flex flex-col space-y-2">
             <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="w-full text-center py-2.5 font-bold text-textPrimary border border-borderLight rounded-xl">Login</Link>
-            <Link to="/generate" onClick={() => setMobileMenuOpen(false)} className="w-full text-center py-2.5 font-bold text-white bg-teal-600 hover:bg-teal-700 rounded-xl shadow-md">Get Started</Link>
+            <Link to="/get-started" onClick={() => setMobileMenuOpen(false)} className="w-full text-center py-2.5 font-bold text-white bg-teal-600 hover:bg-teal-700 rounded-xl shadow-md">Get Started</Link>
           </div>
         </div>
       )}

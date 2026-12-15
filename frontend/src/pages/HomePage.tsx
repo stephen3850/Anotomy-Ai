@@ -147,7 +147,7 @@ export const HomePage: React.FC = () => {
             {/* CTAs */}
             <div className="pt-4 flex flex-col sm:flex-row items-center gap-4">
               <Link
-                to="/generate"
+                to="/get-started"
                 className="w-full sm:w-auto bg-teal-600 hover:bg-teal-700 text-white font-bold text-base px-8 py-4 rounded-xl shadow-md transition flex items-center justify-center space-x-2"
               >
                 <span>Start Learning</span>
@@ -459,7 +459,7 @@ export const HomePage: React.FC = () => {
             Explore. Learn. Practice. Master the human body with Anatomy Lab AI today.
           </p>
           <Link
-            to="/generate"
+            to="/get-started"
             className="inline-block bg-white text-teal-800 font-extrabold text-base px-9 py-4 rounded-xl shadow-xl hover:bg-teal-50 transition transform hover:-translate-y-0.5"
           >
             Get Started Free

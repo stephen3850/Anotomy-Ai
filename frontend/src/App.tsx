@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { MainLayout } from './components/layout/MainLayout';
 import { HomePage } from './pages/HomePage';
+import { GetStartedPage } from './pages/GetStartedPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { FaqPage } from './pages/FaqPage';
@@ -35,6 +36,7 @@ export const App: React.FC = () => {
         <Route path="/" element={<MainLayout />}>
           {/* Public Website Routes */}
           <Route index element={<HomePage />} />
+          <Route path="get-started" element={<GetStartedPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="faqs" element={<FaqPage />} />
