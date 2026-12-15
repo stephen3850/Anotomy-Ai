@@ -62,10 +62,11 @@ class AIProviderManager {
 
         foreach ($result['cards'] as $index => $card) {
             $name = $card['anatomicalName'] ?? ($card['title'] ?? ($config['topic'] . ' Structure ' . ($index + 1)));
+            $cardId = 'card-' . time() . '-' . ($index + 1);
 
             $imageUrl = null;
             $imageSource = 'Open-Access Medical Atlas';
-            $license = 'CC BY 4.0';
+            $license = 'CC BY-NC-SA 4.0';
 
             // 1. Cloudflare Workers AI if configured
             if ($this->cloudflareImageProvider->isConfigured()) {
@@ -75,6 +76,8 @@ class AIProviderManager {
                     $imageUrl = $cfUrl;
                     $imageSource = 'Cloudflare Workers AI (Flux-1)';
                     $license = 'Royalty-Free Educational Use';
+                } else {
+                    error_log("Cloudflare AI image generation skipped/failed for structure: $name (Card ID: $cardId)");
                 }
             }
 
@@ -85,12 +88,14 @@ class AIProviderManager {
                     $imageUrl = $asset['url'];
                     $imageSource = $asset['attribution'];
                     $license = $asset['license'];
+                } else {
+                    error_log("AnatomyAssetProvider atlas lookup unmapped for structure: $name (Card ID: $cardId)");
                 }
             }
 
             // 3. STRICT DUPLICATE DETECTION
             if ($imageUrl && isset($assignedUrls[$imageUrl])) {
-                // Do not assign duplicate images to different structures
+                error_log("Duplicate image URL detected for structure '$name' ($imageUrl) — resetting to null for structure isolation.");
                 $imageUrl = null;
             }
 
@@ -98,7 +103,7 @@ class AIProviderManager {
                 $assignedUrls[$imageUrl] = true;
             }
 
-            $card['id'] = 'card-' . time() . '-' . ($index + 1);
+            $card['id'] = $cardId;
             $card['title'] = $name;
             $card['anatomicalName'] = $name;
             $card['imageUrl'] = $imageUrl;

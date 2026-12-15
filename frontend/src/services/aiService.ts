@@ -348,8 +348,11 @@ export function generateStructuredAnatomyDeck(config: GeneratorConfig): Deck {
     }
   }
 
-  // GUARANTEE EXACT COUNT ENFORCEMENT LOOP
-  while (structures.length < count) {
+  // GUARANTEE EXACT COUNT ENFORCEMENT LOOP WITH BOUNDED ITERATION LIMIT
+  let countAttempts = 0;
+  const MAX_COUNT_ATTEMPTS = 10;
+  while (structures.length < count && countAttempts < MAX_COUNT_ATTEMPTS) {
+    countAttempts++;
     const nextIdx = structures.length + 1;
     structures.push({
       name: `${topicTitle} Clinical Pathway ${nextIdx}`,
