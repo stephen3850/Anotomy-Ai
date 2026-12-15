@@ -1,4 +1,4 @@
-import{j as e}from"./vendor-three--O2khBH9.js";import{u as S,r}from"./vendor-react-l9hJ36Hu.js";import{u as C,L as q,S as L,g as R}from"./index-DiY_DlLi.js";import{R as G}from"./refresh-cw-DPd0yKeG.js";import"./vendor-pdf-B7uGFlXP.js";const J=()=>{S();const{addDeck:f}=C(),[u,y]=r.useState(`Brachial plexus
+import{j as e}from"./vendor-three--O2khBH9.js";import{u as S,r}from"./vendor-react-l9hJ36Hu.js";import{u as C,L as q,S as L,g as R}from"./index-8A2GDfrb.js";import{R as G}from"./refresh-cw-fQQYT1da.js";import"./vendor-pdf-B7uGFlXP.js";const J=()=>{S();const{addDeck:f}=C(),[u,y]=r.useState(`Brachial plexus
 Cranial nerves
 Rotator cuff muscles
 Coronary circulation

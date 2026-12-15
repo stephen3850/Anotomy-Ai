@@ -15,6 +15,7 @@ import {
   Clock,
   Download,
   Eye,
+  Image as ImageIcon,
 } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import { useFlashcardStore } from '../stores/useFlashcardStore';
@@ -26,7 +27,6 @@ export const GeneratePage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const { generatorConfig, setGeneratorConfig, addDeck } = useFlashcardStore();
 
-  // Topic empty by default unless passed via URL query param
   const [topic, setTopic] = useState<string>(searchParams.get('topic') || '');
   const [bodySystem, setBodySystem] = useState<string>(
     searchParams.get('system') || 'Auto-detect System'
@@ -43,6 +43,7 @@ export const GeneratePage: React.FC = () => {
   const [visualStyle, setVisualStyle] = useState<VisualStyle>('Realistic 3D Medical');
 
   const [isGenerating, setIsGenerating] = useState(false);
+  const [generationStage, setGenerationStage] = useState<string>('');
   const [generationError, setGenerationError] = useState<string | null>(null);
   const [generatedResultDeck, setGeneratedResultDeck] = useState<Deck | null>(null);
 
@@ -107,6 +108,8 @@ export const GeneratePage: React.FC = () => {
     setGenerationError(null);
     setGeneratedResultDeck(null);
 
+    setGenerationStage('Stage 1/5: Analyzing anatomy topic...');
+
     const actualSystem: BodySystem =
       bodySystem === 'Auto-detect System' ? 'General & Regional' : (bodySystem as BodySystem);
 
@@ -129,7 +132,16 @@ export const GeneratePage: React.FC = () => {
     setGeneratorConfig(updatedConfig);
 
     try {
+      setGenerationStage('Stage 2/5: Identifying relevant anatomical structures...');
+      await new Promise((resolve) => setTimeout(resolve, 300));
+
+      setGenerationStage('Stage 3/5: Generating unique questions & answers...');
+      await new Promise((resolve) => setTimeout(resolve, 300));
+
+      setGenerationStage('Stage 4/5: Generating anatomical visual illustrations...');
       const newDeck = await generateFlashcardDeck(updatedConfig);
+
+      setGenerationStage('Stage 5/5: Assembling visual flashcards & saving...');
       addDeck(newDeck);
       setGeneratedResultDeck(newDeck);
       setIsGenerating(false);
@@ -401,30 +413,33 @@ export const GeneratePage: React.FC = () => {
         <button
           type="submit"
           disabled={isGenerating || !topic.trim()}
-          className="w-full bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-extrabold text-base py-4 rounded-xl shadow-md transition flex items-center justify-center space-x-2"
+          className="w-full bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-extrabold text-base py-4 rounded-xl shadow-md transition flex items-center justify-center space-x-2 flex-col space-y-1"
         >
           {isGenerating ? (
-            <>
-              <RotateCcw className="w-5 h-5 animate-spin" />
-              <span>Generating Medical Anatomy Flashcards...</span>
-            </>
+            <div className="flex flex-col items-center space-y-1 py-1">
+              <div className="flex items-center space-x-2">
+                <RotateCcw className="w-5 h-5 animate-spin" />
+                <span className="font-extrabold text-base">Generating Medical Flashcards...</span>
+              </div>
+              <span className="text-xs text-teal-100 font-medium">{generationStage}</span>
+            </div>
           ) : (
-            <>
+            <div className="flex items-center space-x-2">
               <Sparkles className="w-5 h-5 text-white" />
               <span>Generate Anatomy Flashcards</span>
-            </>
+            </div>
           )}
         </button>
       </form>
 
-      {/* GENERATED RESULTS DISPLAY */}
+      {/* GENERATED RESULTS DISPLAY WITH VISUAL ILLUSTRATION PREVIEWS */}
       {generatedResultDeck && (
         <div className="bg-white border border-borderLight rounded-3xl p-8 space-y-6 shadow-card-soft">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-borderLight pb-4">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-widest text-teal-700">Generation Complete</span>
               <h2 className="text-2xl font-extrabold text-textPrimary">{generatedResultDeck.title}</h2>
-              <p className="text-xs text-textSecondary">{generatedResultDeck.cardCount} Flashcards Generated • {generatedResultDeck.bodySystem} System</p>
+              <p className="text-xs text-textSecondary">{generatedResultDeck.cardCount} Visual Flashcards Generated • {generatedResultDeck.bodySystem} System • {visualStyle}</p>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -445,16 +460,39 @@ export const GeneratePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Cards Preview Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Cards Visual Preview Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {generatedResultDeck.cards.map((card, idx) => (
-              <div key={card.id} className="bg-pageBg border border-borderLight p-4 rounded-2xl space-y-2 text-xs">
-                <div className="flex items-center justify-between text-textSecondary">
+              <div key={card.id} className="bg-pageBg border border-borderLight p-5 rounded-2xl space-y-3 text-xs shadow-sm hover:border-teal-400 transition">
+                <div className="flex items-center justify-between text-textSecondary border-b border-borderLight pb-2">
                   <span className="font-bold text-teal-700">Card #{idx + 1}</span>
-                  <span>{card.difficulty}</span>
+                  <span className="bg-teal-50 border border-teal-200 text-teal-700 text-[10px] font-extrabold px-2 py-0.5 rounded">{card.difficulty}</span>
                 </div>
-                <h3 className="font-bold text-textPrimary">{card.question}</h3>
-                <p className="text-textSecondary line-clamp-2"><strong>A:</strong> {card.answer}</p>
+
+                {/* Large Anatomical Image */}
+                {card.imageUrl ? (
+                  <div className="w-full h-44 rounded-xl overflow-hidden border border-borderLight bg-white relative group">
+                    <img
+                      src={card.imageUrl}
+                      alt={card.imageAltText || card.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                    />
+                    <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-md text-teal-800 text-[10px] font-extrabold px-2 py-0.5 rounded border border-teal-200 flex items-center space-x-1">
+                      <ImageIcon className="w-3 h-3 text-teal-600" />
+                      <span>{card.title}</span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="w-full h-32 rounded-xl border border-dashed border-borderLight bg-white flex flex-col items-center justify-center space-y-1 text-textSecondary">
+                    <ImageIcon className="w-6 h-6 text-teal-600" />
+                    <span className="text-[11px]">Diagram: {card.title}</span>
+                  </div>
+                )}
+
+                <div>
+                  <h3 className="font-extrabold text-textPrimary text-sm">{card.question}</h3>
+                  <p className="text-textSecondary mt-1 leading-relaxed line-clamp-2"><strong>A:</strong> {card.answer}</p>
+                </div>
               </div>
             ))}
           </div>

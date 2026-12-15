@@ -1,67 +1,38 @@
 <?php
-require_once __DIR__ . '/../providers/GeminiProvider.php';
+require_once __DIR__ . '/../providers/AIProviderManager.php';
 require_once __DIR__ . '/../config/database.php';
 
 class FlashcardController {
     public function generate() {
         $input = json_decode(file_get_contents('php://input'), true) ?: [];
+        $manager = new AIProviderManager();
 
-        $apiKey = GEMINI_API_KEY;
-        if (empty($apiKey)) {
-            // Demonstration Fallback
+        try {
+            $result = $manager->generateFlashcards($input);
+            $cards = $result['cards'];
+
             echo json_encode([
                 'success' => true,
-                'mode' => 'demonstration',
-                'message' => 'API Key not set. Serving demonstration deck.',
+                'mode' => 'live_api',
+                'providerUsed' => $result['providerUsed'],
                 'deck' => [
                     'id' => 'deck-' . time(),
                     'title' => ($input['topic'] ?? 'Human Anatomy') . ' Flashcards',
-                    'description' => 'AI-generated anatomical flashcards.',
                     'topic' => $input['topic'] ?? 'Human Anatomy',
-                    'bodySystem' => $input['bodySystem'] ?? 'Cardiovascular',
+                    'bodySystem' => $input['bodySystem'] ?? 'General & Regional',
                     'difficulty' => $input['difficulty'] ?? 'Intermediate',
-                    'cardCount' => $input['cardCount'] ?? 5,
-                    'cards' => [
-                        [
-                            'id' => 'card-1',
-                            'deckId' => 'deck-' . time(),
-                            'title' => 'Anatomical Structure',
-                            'topic' => $input['topic'] ?? 'Human Anatomy',
-                            'bodySystem' => $input['bodySystem'] ?? 'Cardiovascular',
-                            'difficulty' => 'Intermediate',
-                            'questionType' => 'Structure & Function',
-                            'question' => 'What is the primary function of structure in ' . ($input['topic'] ?? 'Human Anatomy') . '?',
-                            'answer' => 'Maintains regional anatomical position and physiological equilibrium.',
-                            'explanation' => 'Organized according to standard anatomical position rules.',
-                            'clinicalRelevance' => 'Lesions present with localized functional deficits.',
-                            'mnemonic' => 'Remember spatial depth ordering.',
-                            'tags' => [$input['bodySystem'] ?? 'Cardiovascular', 'AI Generated'],
-                            'reviewStatus' => 'AI Generated',
-                            'createdAt' => date('c'),
-                            'updatedAt' => date('c')
-                        ]
-                    ]
+                    'cardCount' => count($cards),
+                    'cards' => $cards,
+                    'coverImageUrl' => $cards[0]['imageUrl'] ?? 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800'
                 ]
             ]);
-            return;
+        } catch (Exception $e) {
+            http_response_code(500);
+            echo json_encode([
+                'success' => false,
+                'message' => $e->getMessage()
+            ]);
         }
-
-        $provider = new GeminiProvider($apiKey);
-        $cards = $provider->generateFlashcards($input);
-
-        echo json_encode([
-            'success' => true,
-            'mode' => 'live_api',
-            'deck' => [
-                'id' => 'deck-' . time(),
-                'title' => ($input['topic'] ?? 'Human Anatomy') . ' Flashcards',
-                'topic' => $input['topic'] ?? 'Human Anatomy',
-                'bodySystem' => $input['bodySystem'] ?? 'Cardiovascular',
-                'difficulty' => $input['difficulty'] ?? 'Intermediate',
-                'cardCount' => count($cards),
-                'cards' => $cards
-            ]
-        ]);
     }
 
     public function listDecks() {
