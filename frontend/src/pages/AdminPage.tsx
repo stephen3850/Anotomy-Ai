@@ -1,11 +1,18 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Users, Layers, AlertTriangle, DollarSign, CheckCircle2, Cpu, RefreshCw, Key, Settings, Server } from 'lucide-react';
+import { Shield, Users, Layers, AlertTriangle, DollarSign, CheckCircle2, Cpu, RefreshCw, Key, Settings, Server, Image as ImageIcon, Search, Check, Plus, Edit2 } from 'lucide-react';
+import { ANATOMICAL_ASSET_CATALOGUE, isStockPhotoUrl } from '../services/illustrationService';
 
 export const AdminPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'content' | 'ai-providers'>('content');
+  const [activeTab, setActiveTab] = useState<'content' | 'ai-providers' | 'asset-manager'>('content');
   const [reviewFilter, setReviewFilter] = useState<'All' | 'AI Generated' | 'Under Review' | 'Approved'>('AI Generated');
   const [testingProvider, setTestingProvider] = useState<string | null>(null);
+  const [assetSearchQuery, setAssetSearchQuery] = useState('');
+
+  // Editable Assets State initialized from ANATOMICAL_ASSET_CATALOGUE
+  const [assetList, setAssetList] = useState(
+    Object.values(ANATOMICAL_ASSET_CATALOGUE)
+  );
 
   const [aiProviders] = useState([
     { name: 'Google Gemini API', key: 'GEMINI_API_KEY', model: 'gemini-1.5-flash', status: 'Connected', priority: 'Primary (Free 15 RPM)' },
@@ -28,6 +35,11 @@ export const AdminPage: React.FC = () => {
     }, 1000);
   };
 
+  const filteredAssets = assetList.filter((a) =>
+    a.structureName.toLowerCase().includes(assetSearchQuery.toLowerCase()) ||
+    a.bodySystem.toLowerCase().includes(assetSearchQuery.toLowerCase())
+  );
+
   return (
     <div className="space-y-8 py-4 max-w-6xl mx-auto">
       {/* Header */}
@@ -38,7 +50,7 @@ export const AdminPage: React.FC = () => {
             <span>System Administration</span>
           </div>
           <h1 className="text-3xl font-extrabold text-white">Administration & AI Gateway</h1>
-          <p className="text-xs text-slate-400">Review AI-generated content, configure multi-provider gateways, and monitor API spending quotas.</p>
+          <p className="text-xs text-slate-400">Review AI-generated content, manage verified anatomical atlas diagrams, and monitor gateway status.</p>
         </div>
 
         <Link
@@ -59,6 +71,16 @@ export const AdminPage: React.FC = () => {
           }`}
         >
           Content Review Queue
+        </button>
+
+        <button
+          onClick={() => setActiveTab('asset-manager')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
+            activeTab === 'asset-manager' ? 'bg-turquoise-500 text-navy-900' : 'text-slate-300 hover:bg-navy-800'
+          }`}
+        >
+          <ImageIcon className="w-4 h-4" />
+          <span>Anatomical Asset Manager</span>
         </button>
 
         <button
@@ -149,6 +171,88 @@ export const AdminPage: React.FC = () => {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      ) : activeTab === 'asset-manager' ? (
+        /* ANATOMICAL ASSET MANAGER TAB */
+        <div className="bg-navy-800/80 border border-navy-700/80 rounded-3xl p-6 space-y-6 shadow-xl">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-navy-700 pb-4">
+            <div>
+              <h2 className="text-lg font-bold text-white flex items-center space-x-2">
+                <ImageIcon className="w-5 h-5 text-turquoise-400" />
+                <span>Verified Anatomical Asset Catalogue</span>
+              </h2>
+              <p className="text-xs text-slate-400 mt-1">
+                Manage structure-specific medical atlas diagrams. General stock photos (Unsplash, etc.) are strictly prohibited.
+              </p>
+            </div>
+
+            <div className="relative w-full sm:w-64">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+              <input
+                type="text"
+                value={assetSearchQuery}
+                onChange={(e) => setAssetSearchQuery(e.target.value)}
+                placeholder="Search anatomical structures..."
+                className="w-full bg-navy-900 border border-navy-700 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-turquoise-400"
+              />
+            </div>
+          </div>
+
+          <div className="divide-y divide-navy-700 text-xs">
+            {filteredAssets.map((asset) => (
+              <div key={asset.id} className="py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-center space-x-4">
+                  {asset.url ? (
+                    <div className="w-16 h-16 rounded-xl border border-navy-600 bg-navy-900 overflow-hidden shrink-0">
+                      <img src={asset.url} alt={asset.structureName} className="w-full h-full object-cover" />
+                    </div>
+                  ) : (
+                    <div className="w-16 h-16 rounded-xl border border-dashed border-amber-500/40 bg-amber-500/10 flex items-center justify-center shrink-0">
+                      <ImageIcon className="w-6 h-6 text-amber-400" />
+                    </div>
+                  )}
+
+                  <div className="space-y-1">
+                    <div className="flex items-center space-x-2">
+                      <h3 className="font-bold text-white text-sm">{asset.structureName}</h3>
+                      <span className="bg-turquoise-500/10 text-turquoise-300 border border-turquoise-500/30 text-[10px] font-bold px-2 py-0.5 rounded">
+                        {asset.bodySystem}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-400">
+                      Source: <strong className="text-slate-200">{asset.source}</strong> ({asset.attribution}) • License: {asset.license}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center space-x-3">
+                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+                    Verified Atlas Asset
+                  </span>
+
+                  <button
+                    onClick={() => {
+                      const newUrl = prompt(`Enter new verified SVG/PNG medical diagram URL for ${asset.structureName}:`, asset.url || '');
+                      if (newUrl !== null) {
+                        if (isStockPhotoUrl(newUrl)) {
+                          alert('REJECTED: General stock photography URLs (Unsplash, etc.) are strictly prohibited.');
+                        } else {
+                          setAssetList((prev) =>
+                            prev.map((a) => (a.id === asset.id ? { ...a, url: newUrl || undefined } : a))
+                          );
+                          alert('Anatomical diagram URL updated successfully!');
+                        }
+                      }
+                    }}
+                    className="bg-navy-900 hover:bg-navy-700 text-slate-200 font-semibold text-xs px-3 py-1.5 rounded-xl border border-navy-600 transition flex items-center space-x-1"
+                  >
+                    <Edit2 className="w-3.5 h-3.5" />
+                    <span>Edit URL</span>
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       ) : (

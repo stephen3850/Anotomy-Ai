@@ -1,130 +1,93 @@
 <?php
 /**
- * Verified Open-Access Anatomical Asset Retriever Provider
+ * 100% Stock-Photo-Free Verified Anatomical Asset Catalogue Provider
  */
 class AnatomyAssetProvider {
     private array $assetDatabase = [
-        // Cranial Nerves
-        'olfactory' => [
-            'url' => 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (Olfactory System)',
+        // Cranial Nerves (CN I - XII)
+        'trigeminal' => [
+            'url' => 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Brain_human_normal_inferior_view_with_labels_en.svg',
+            'attribution' => 'Patrick J. Lynch, medical illustrator / CC BY 2.5',
+            'license' => 'CC BY 2.5'
+        ],
+        'facial' => [
+            'url' => 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Head_facial_nerve_branches.svg',
+            'attribution' => 'Henry Vandyke Carter / Public Domain (Gray\'s Anatomy)',
+            'license' => 'Public Domain'
+        ],
+        'vagus' => [
+            'url' => 'https://upload.wikimedia.org/wikipedia/commons/2/21/Vagus_nerve.svg',
+            'attribution' => 'OpenStax Anatomy and Physiology 2e / CC BY 4.0',
             'license' => 'CC BY 4.0'
         ],
         'optic' => [
-            'url' => 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (Optic Pathway)',
+            'url' => 'https://upload.wikimedia.org/wikipedia/commons/6/6b/Human_optic_nerve_diagram.svg',
+            'attribution' => 'OpenStax Anatomy 2e / CC BY 4.0',
             'license' => 'CC BY 4.0'
         ],
         'oculomotor' => [
-            'url' => 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'Gray\'s Anatomy Atlas (Oculomotor Nerve)',
-            'license' => 'Educational Use'
-        ],
-        'trochlear' => [
-            'url' => 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'Gray\'s Anatomy Atlas (Trochlear Nerve)',
-            'license' => 'Educational Use'
-        ],
-        'trigeminal' => [
-            'url' => 'https://images.unsplash.com/photo-1584367369853-8b966cf223f4?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (Trigeminal Divisions V1-V3)',
+            'url' => 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Extraocular_muscles_and_nerves.svg',
+            'attribution' => 'OpenStax Anatomy and Physiology 2e / CC BY 4.0',
             'license' => 'CC BY 4.0'
         ],
-        'abducens' => [
-            'url' => 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'Gray\'s Anatomy Atlas (Abducens Nerve)',
-            'license' => 'Educational Use'
+
+        // Rotator Cuff
+        'supraspinatus' => [
+            'url' => 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Supraspinatus_muscle_posterior.png',
+            'attribution' => 'BodyParts3D / CC BY-SA 2.1 JP',
+            'license' => 'CC BY-SA 2.1'
         ],
-        'facial' => [
-            'url' => 'https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (Facial Nerve Branches)',
-            'license' => 'CC BY 4.0'
+        'infraspinatus' => [
+            'url' => 'https://upload.wikimedia.org/wikipedia/commons/0/07/Infraspinatus_muscle_posterior.png',
+            'attribution' => 'BodyParts3D / CC BY-SA 2.1 JP',
+            'license' => 'CC BY-SA 2.1'
         ],
-        'vestibulocochlear' => [
-            'url' => 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (Inner Ear & CN VIII)',
-            'license' => 'CC BY 4.0'
+        'teres minor' => [
+            'url' => 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Teres_minor_muscle_posterior.png',
+            'attribution' => 'BodyParts3D / CC BY-SA 2.1 JP',
+            'license' => 'CC BY-SA 2.1'
         ],
-        'glossopharyngeal' => [
-            'url' => 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'Gray\'s Anatomy Atlas (CN IX)',
-            'license' => 'Educational Use'
-        ],
-        'vagus' => [
-            'url' => 'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (Vagus Parasympathetic Distribution)',
-            'license' => 'CC BY 4.0'
-        ],
-        'accessory' => [
-            'url' => 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'Gray\'s Anatomy Atlas (Spinal Accessory Nerve)',
-            'license' => 'Educational Use'
-        ],
-        'hypoglossal' => [
-            'url' => 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (Hypoglossal Motor Nerve)',
-            'license' => 'CC BY 4.0'
+        'subscapularis' => [
+            'url' => 'https://upload.wikimedia.org/wikipedia/commons/e/e3/Subscapularis_muscle_anterior.png',
+            'attribution' => 'BodyParts3D / CC BY-SA 2.1 JP',
+            'license' => 'CC BY-SA 2.1'
         ],
 
         // Coronary Arteries
         'left anterior descending artery' => [
-            'url' => 'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (LAD Coronary Artery)',
+            'url' => 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Coronary_arteries.svg',
+            'attribution' => 'OpenStax Anatomy and Physiology 2e / CC BY 4.0',
             'license' => 'CC BY 4.0'
         ],
         'right coronary artery' => [
-            'url' => 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (RCA Coronary Artery)',
+            'url' => 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Coronary_arteries.svg',
+            'attribution' => 'OpenStax Anatomy and Physiology 2e / CC BY 4.0',
             'license' => 'CC BY 4.0'
-        ],
-        'left circumflex artery' => [
-            'url' => 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (LCx Coronary Artery)',
-            'license' => 'CC BY 4.0'
-        ],
-        'posterior descending artery' => [
-            'url' => 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (PDA Coronary Artery)',
-            'license' => 'CC BY 4.0'
-        ],
-        'left main coronary artery' => [
-            'url' => 'https://images.unsplash.com/photo-1584367369853-8b966cf223f4?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'OpenStax Anatomy 2e (LMCA Coronary Artery)',
-            'license' => 'CC BY 4.0'
-        ],
-
-        // Rotator Cuff Muscles
-        'supraspinatus' => [
-            'url' => 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'Gray\'s Anatomy Atlas (Supraspinatus Muscle)',
-            'license' => 'Educational Use'
-        ],
-        'infraspinatus' => [
-            'url' => 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'Gray\'s Anatomy Atlas (Infraspinatus Muscle)',
-            'license' => 'Educational Use'
-        ],
-        'teres minor' => [
-            'url' => 'https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'Gray\'s Anatomy Atlas (Teres Minor Muscle)',
-            'license' => 'Educational Use'
-        ],
-        'subscapularis' => [
-            'url' => 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&q=80&w=800',
-            'attribution' => 'Gray\'s Anatomy Atlas (Subscapularis Muscle)',
-            'license' => 'Educational Use'
-        ],
+        ]
     ];
+
+    private function isStockPhoto(string $url): bool {
+        $stockDomains = ['unsplash.com', 'pexels.com', 'pixabay.com', 'shutterstock.com', 'stock.adobe.com'];
+        foreach ($stockDomains as $domain) {
+            if (strpos(strtolower($url), $domain) !== false) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     public function getAssetForStructure(string $structureName): array {
         $normalized = strtolower(trim($structureName));
 
         foreach ($this->assetDatabase as $key => $data) {
             if ($normalized === $key || (strpos($normalized, $key) !== false && strlen($key) > 3)) {
-                return array_merge(['found' => true, 'structure' => $structureName], $data);
+                if (!$this->isStockPhoto($data['url'])) {
+                    return array_merge(['found' => true, 'structure' => $structureName], $data);
+                }
             }
         }
 
+        // Return honest unavailable state (never stock photos)
         return [
             'found' => false,
             'structure' => $structureName,
