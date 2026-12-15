@@ -6,6 +6,8 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { FaqPage } from './pages/FaqPage';
 import { CoursesPage } from './pages/CoursesPage';
+import { LearningToolsPage } from './pages/LearningToolsPage';
+import { DigitalResourcesPage } from './pages/DigitalResourcesPage';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { AdminBlogPage } from './pages/AdminBlogPage';
@@ -37,6 +39,8 @@ export const App: React.FC = () => {
           <Route path="contact" element={<ContactPage />} />
           <Route path="faqs" element={<FaqPage />} />
           <Route path="courses" element={<CoursesPage />} />
+          <Route path="learning-tools" element={<LearningToolsPage />} />
+          <Route path="resources" element={<DigitalResourcesPage />} />
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/:slug" element={<BlogPostPage />} />
 

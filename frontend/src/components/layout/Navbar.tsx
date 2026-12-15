@@ -12,6 +12,7 @@ import {
   Layers,
   HelpCircle,
   BookOpen,
+  FileText,
 } from 'lucide-react';
 import { useAuthStore } from '../../stores/useAuthStore';
 
@@ -33,6 +34,7 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const learningTools = [
+    { name: 'Learning Tools Suite', path: '/learning-tools', icon: BookOpen, desc: 'Central study tools dashboard' },
     { name: 'AI Flashcard Generator', path: '/generate', icon: Sparkles, desc: 'Create AI anatomy decks from any topic' },
     { name: '3D Anatomy Explorer', path: '/3d-explorer', icon: Box, desc: 'Interactive 360° structure viewer' },
     { name: 'Anatomy Quiz Generator', path: '/quiz', icon: BrainCircuit, desc: 'Practice exams with instant feedback' },
@@ -60,7 +62,7 @@ export const Navbar: React.FC = () => {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center space-x-7 text-sm font-semibold text-textSecondary">
+        <nav className="hidden lg:flex items-center space-x-6 text-sm font-semibold text-textSecondary">
           <NavLink to="/" className={({ isActive }) => (isActive ? 'text-teal-600 font-bold' : 'hover:text-teal-600 transition')}>
             Home
           </NavLink>
@@ -108,12 +110,20 @@ export const Navbar: React.FC = () => {
             Courses
           </NavLink>
 
+          <NavLink to="/resources" className={({ isActive }) => (isActive ? 'text-teal-600 font-bold' : 'hover:text-teal-600 transition')}>
+            Digital Resources
+          </NavLink>
+
           <NavLink to="/blog" className={({ isActive }) => (isActive ? 'text-teal-600 font-bold' : 'hover:text-teal-600 transition')}>
             Blog
           </NavLink>
 
           <NavLink to="/about" className={({ isActive }) => (isActive ? 'text-teal-600 font-bold' : 'hover:text-teal-600 transition')}>
             About
+          </NavLink>
+
+          <NavLink to="/faqs" className={({ isActive }) => (isActive ? 'text-teal-600 font-bold' : 'hover:text-teal-600 transition')}>
+            FAQs
           </NavLink>
 
           <NavLink to="/contact" className={({ isActive }) => (isActive ? 'text-teal-600 font-bold' : 'hover:text-teal-600 transition')}>
@@ -166,8 +176,10 @@ export const Navbar: React.FC = () => {
             ))}
           </div>
           <Link to="/courses" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold text-textPrimary py-2">Courses</Link>
+          <Link to="/resources" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold text-textPrimary py-2">Digital Resources</Link>
           <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold text-textPrimary py-2">Blog</Link>
           <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold text-textPrimary py-2">About</Link>
+          <Link to="/faqs" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold text-textPrimary py-2">FAQs</Link>
           <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold text-textPrimary py-2">Contact</Link>
 
           <div className="pt-4 border-t border-borderLight flex flex-col space-y-2">
