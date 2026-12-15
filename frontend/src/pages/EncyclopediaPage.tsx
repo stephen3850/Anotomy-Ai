@@ -23,7 +23,7 @@ export const EncyclopediaPage: React.FC = () => {
       primaryFunction: 'Initiates electrical action potentials propagating across atrial walls to AV node.',
       clinicalSignificance: 'Degeneration leads to Sick Sinus Syndrome, bradycardia, and requirement for electronic pacemaker placement.',
       bloodSupply: 'Sinoatrial nodal artery (branch of Right Coronary Artery in ~60% of people).',
-      imageUrl: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Coronary_arteries.svg',
     },
     {
       id: 'struct-2',
@@ -35,7 +35,7 @@ export const EncyclopediaPage: React.FC = () => {
       location: 'Passes through posterior triangle of neck between anterior and middle scalene muscles into axilla.',
       primaryFunction: 'Innervates all muscles and skin of the shoulder girdle and upper extremity.',
       clinicalSignificance: 'Erb-Duchenne palsy (C5–C6 injury, waiter\'s tip hand) vs Klumpke palsy (C8–T1 injury, claw hand).',
-      imageUrl: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&q=80&w=800',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Vagus_nerve.svg',
     },
     {
       id: 'struct-3',
@@ -50,7 +50,7 @@ export const EncyclopediaPage: React.FC = () => {
       insertion: 'Superior facet of greater tubercle of humerus.',
       innervation: 'Suprascapular nerve (C5, C6).',
       clinicalSignificance: 'Most vulnerable rotator cuff tendon to subacromial impingement and tears.',
-      imageUrl: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Supraspinatus_muscle_posterior.png',
     },
   ];
 

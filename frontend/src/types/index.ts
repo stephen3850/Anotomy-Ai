@@ -1,8 +1,10 @@
+export type DifficultyLevel = 'Beginner' | 'Intermediate' | 'Advanced' | 'Medical Professional';
+
 export type BodySystem =
-  | 'Skeletal'
+  | 'Cardiovascular'
   | 'Muscular'
   | 'Nervous'
-  | 'Cardiovascular'
+  | 'Skeletal'
   | 'Respiratory'
   | 'Digestive'
   | 'Endocrine'
@@ -11,8 +13,6 @@ export type BodySystem =
   | 'Lymphatic'
   | 'Integumentary'
   | 'General & Regional';
-
-export type DifficultyLevel = 'Beginner' | 'Intermediate' | 'Advanced' | 'Medical Professional';
 
 export type QuestionType =
   | 'Anatomical Identification'
@@ -23,9 +23,7 @@ export type QuestionType =
   | 'Clinical Anatomy'
   | 'Physiology'
   | 'Histology & Embryology'
-  | 'Multiple Choice'
-  | 'True or False'
-  | 'Fill in the Blank';
+  | 'Multiple Choice';
 
 export type VisualStyle =
   | 'Realistic 3D Medical'
@@ -44,9 +42,9 @@ export interface Flashcard {
   topic: string;
   bodySystem: BodySystem;
   anatomicalRegion?: string;
-  category: string;
+  category?: string;
   difficulty: DifficultyLevel;
-  questionType: QuestionType;
+  questionType?: QuestionType;
   question: string;
   answer: string;
   explanation: string;
@@ -62,6 +60,9 @@ export interface Flashcard {
   imagePrompt?: string;
   imageUrl?: string;
   imageAltText?: string;
+  imageSource?: string;
+  imageLicense?: string;
+  illustrationStyle?: VisualStyle;
   anatomicalStructureId?: string;
   references?: string[];
   tags: string[];
@@ -171,6 +172,24 @@ export interface AnatomyStructure {
   imageUrl?: string;
   model3dPath?: string;
   relatedFlashcardCount?: number;
+}
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  author: string;
+  authorRole: string;
+  publishedAt: string;
+  readTime: string;
+  imageUrl: string;
+  tags: string[];
+  references: { title: string; authors: string; year: number }[];
+  topicToGenerate?: string;
+  status: 'Draft' | 'Under Review' | 'Approved' | 'Published';
 }
 
 export interface TutorMessage {

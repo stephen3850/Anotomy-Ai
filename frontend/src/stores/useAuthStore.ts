@@ -23,7 +23,7 @@ const DEFAULT_DEMO_USER: User = {
   streakDays: 5,
   lastActiveDate: new Date().toISOString(),
   createdAt: '2025-01-01T00:00:00Z',
-  profileImage: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250',
+  profileImage: 'https://ui-avatars.com/api/?name=Alex+Rivera&background=0D9488&color=fff',
 };
 
 export const useAuthStore = create<AuthState>((set) => ({

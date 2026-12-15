@@ -26,9 +26,9 @@ export const AdminBlogPage: React.FC = () => {
       authorRole: 'Medical Education Specialist',
       publishedAt: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
       readTime: '5 min read',
-      imageUrl: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&q=80&w=800',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Vagus_nerve.svg',
       tags: [category, 'Anatomy'],
-      references: ['OpenStax Anatomy and Physiology 2e'],
+      references: [{ title: 'OpenStax Anatomy and Physiology 2e', authors: 'Betts et al.', year: 2022 }],
       topicToGenerate: title,
       status: 'Published',
     };

@@ -3,35 +3,30 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   Sparkles,
   BookOpen,
-  Box,
-  BrainCircuit,
   ArrowRight,
-  Flame,
-  CheckCircle2,
+  BrainCircuit,
+  Box,
   Layers,
-  Video,
-  Shield,
-  Star,
-  Search,
-  RotateCw,
-  Heart,
-  Eye,
-  FileText,
-  UserCheck,
-  Check,
+  Award,
   Clock,
+  UserCheck,
+  CheckCircle2,
+  RotateCw,
+  Search,
+  ShieldCheck,
+  Zap,
+  Check,
 } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
-import { SEED_DECKS } from '../services/seedData';
-import { INITIAL_BLOG_POSTS } from '../services/blogData';
 import { BodySystem } from '../types';
+import { INITIAL_BLOG_POSTS } from '../services/blogData';
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
-  const [topicInput, setTopicInput] = useState('');
+  const [heroSearchTopic, setHeroSearchTopic] = useState('');
   const [isFlippedDemoCard, setIsFlippedDemoCard] = useState(false);
 
-  const suggestedTopics = [
+  const popularTopics = [
     'Brachial Plexus',
     'Cranial Nerves (CN I-XII)',
     'Rotator Cuff Muscles',
@@ -41,17 +36,17 @@ export const HomePage: React.FC = () => {
   ];
 
   const bodySystems: { name: string; icon: string; desc: string; image: string }[] = [
-    { name: 'Skeletal', icon: '🦴', desc: 'Osteology, bone structures, articulations, and axial/appendicular skeleton.', image: 'https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&q=80&w=800' },
-    { name: 'Muscular', icon: '💪', desc: 'Myology, muscle origin, insertion, action, and innervation pathways.', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800' },
-    { name: 'Nervous', icon: '🧠', desc: 'Neuroanatomy, brainstem, cranial nerves, spinal cords, and plexuses.', image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&q=80&w=800' },
-    { name: 'Cardiovascular', icon: '❤️', desc: 'Heart conduction, SA node, coronary arteries, and systemic circulation.', image: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800' },
-    { name: 'Respiratory', icon: '🫁', desc: 'Tracheobronchial tree, alveolar gas exchange, and lung lobar anatomy.', image: 'https://images.unsplash.com/photo-1584367369853-8b966cf223f4?auto=format&fit=crop&q=80&w=800' },
-    { name: 'Digestive', icon: '🧬', desc: 'Gastrointestinal tract, hepatic lobules, pancreas, and mesenteric vessels.', image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800' },
-    { name: 'Endocrine', icon: '⚕️', desc: 'Pituitary gland, thyroid, adrenal cortex, and endocrine pathways.', image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800' },
-    { name: 'Urinary', icon: '🧪', desc: 'Renal nephron, glomerular filtration, ureters, and bladder anatomy.', image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800' },
-    { name: 'Reproductive', icon: '🔬', desc: 'Male and female pelvic anatomy, reproductive organs, and embryology.', image: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&q=80&w=800' },
-    { name: 'Integumentary', icon: '🛡️', desc: 'Dermal layers, epidermis, mechanoreceptors, and cutaneous innervation.', image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800' },
-    { name: 'Lymphatic & Immune', icon: '🩸', desc: 'Lymph nodes, thoracic duct, spleen, and lymphatic drainage pathways.', image: 'https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&q=80&w=800' },
+    { name: 'Skeletal', icon: '🦴', desc: 'Osteology, bone structures, articulations, and axial/appendicular skeleton.', image: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Supraspinatus_muscle_posterior.png' },
+    { name: 'Muscular', icon: '💪', desc: 'Myology, muscle origin, insertion, action, and innervation pathways.', image: 'https://upload.wikimedia.org/wikipedia/commons/0/07/Infraspinatus_muscle_posterior.png' },
+    { name: 'Nervous', icon: '🧠', desc: 'Neuroanatomy, brainstem, cranial nerves, spinal cords, and plexuses.', image: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Brain_human_normal_inferior_view_with_labels_en.svg' },
+    { name: 'Cardiovascular', icon: '❤️', desc: 'Heart conduction, SA node, coronary arteries, and systemic circulation.', image: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Coronary_arteries.svg' },
+    { name: 'Respiratory', icon: '🫁', desc: 'Tracheobronchial tree, alveolar gas exchange, and lung lobar anatomy.', image: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Vagus_nerve.svg' },
+    { name: 'Digestive', icon: '🧬', desc: 'Gastrointestinal tract, hepatic lobules, pancreas, and mesenteric vessels.', image: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Vagus_nerve.svg' },
+    { name: 'Endocrine', icon: '⚕️', desc: 'Pituitary gland, thyroid, adrenal cortex, and endocrine pathways.', image: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Vagus_nerve.svg' },
+    { name: 'Urinary', icon: '🧪', desc: 'Renal nephron, glomerular filtration, ureters, and bladder anatomy.', image: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Coronary_arteries.svg' },
+    { name: 'Reproductive', icon: '🔬', desc: 'Male and female pelvic anatomy, reproductive organs, and embryology.', image: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Head_facial_nerve_branches.svg' },
+    { name: 'Integumentary', icon: '🛡️', desc: 'Dermal layers, epidermis, mechanoreceptors, and cutaneous innervation.', image: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Head_facial_nerve_branches.svg' },
+    { name: 'Lymphatic & Immune', icon: '🩸', desc: 'Lymph nodes, thoracic duct, spleen, and lymphatic drainage pathways.', image: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Vagus_nerve.svg' },
   ];
 
   const learningToolsList = [
@@ -64,85 +59,79 @@ export const HomePage: React.FC = () => {
   ];
 
   const targetAudiences = [
-    { title: 'Medical Students', desc: 'High-yield anatomy flashcards and 3D models tailored for USMLE Step 1 and gross anatomy dissecting labs.' },
-    { title: 'Nursing Students', desc: 'Master organ systems, clinical landmarks, and physiological mechanisms for NCLEX preparation.' },
-    { title: 'Physiotherapy Students', desc: 'Detailed muscle origins, insertions, nerve innervations, joint kinesiology, and physical assessment.' },
-    { title: 'Healthcare Professionals', desc: 'Quick clinical refresher for doctors, physician assistants, radiographers, and surgical technicians.' },
-    { title: 'Anatomy Educators', desc: 'Create custom visual flashcard collections, export printable PDF sheets, and assign study decks.' },
-    { title: 'Lifelong Learners', desc: 'Fascinated by human biology? Explore the structures of the human body at your own pace.' },
+    { title: 'Medical & Nursing Students', desc: 'Master anatomy for USMLE Step 1, NCLEX, and university examinations with high-yield flashcards.' },
+    { title: 'Physiotherapy & Allied Health', desc: 'Deep-dive muscle origins, insertions, innervations, and joint kinesiology.' },
+    { title: 'Anatomy Professors & Educators', desc: 'Export printable multi-card A4 PDFs and assign structured study decks to students.' },
   ];
 
-  const handleQuickGenerate = (e: React.FormEvent) => {
+  const handleHeroSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (topicInput.trim()) {
-      navigate(`/generate?topic=${encodeURIComponent(topicInput.trim())}`);
-    } else {
-      navigate('/generate');
+    if (heroSearchTopic.trim()) {
+      navigate(`/generate?topic=${encodeURIComponent(heroSearchTopic.trim())}`);
     }
   };
 
   return (
-    <div className="space-y-20 pb-16">
+    <div className="space-y-16 pb-16">
       <SEO
-        title="Explore the Human Body. Understand Every Structure."
-        description="Discover human anatomy through interactive 3D exploration, AI-powered flashcards, intelligent quizzes and personalized learning tools designed for students and healthcare professionals."
+        title="Anatomy Lab AI — AI-Powered Human Anatomy Learning Platform"
+        description="Master human anatomy through interactive 3D models, AI-generated flashcards, spaced repetition, and expert medical masterclasses."
       />
 
-      {/* SECTION 1: HERO */}
-      <section className="relative bg-gradient-to-b from-teal-50/80 via-pageBg to-pageBg pt-12 pb-20 px-4 sm:px-6 lg:px-8 border-b border-borderLight overflow-hidden">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Hero Left Content */}
+      {/* SECTION 1: HERO SECTION */}
+      <section className="relative overflow-hidden pt-8 pb-12 bg-gradient-to-b from-teal-50/50 via-pageBg to-pageBg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Hero Left Text & Search */}
           <div className="lg:col-span-7 space-y-6 text-left">
-            <div className="inline-flex items-center space-x-2 bg-white border border-teal-300 text-teal-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
+            <div className="inline-flex items-center space-x-2 bg-white border border-teal-200 text-teal-800 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-sm">
               <Sparkles className="w-4 h-4 text-teal-600" />
               <span>AI-Powered Medical Education Platform</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-textPrimary leading-[1.15]">
-              Explore the Human Body. <br />
-              <span className="text-teal-600">Understand Every Structure.</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-textPrimary tracking-tight leading-tight">
+              Explore the Human Body.{' '}
+              <span className="text-teal-600 underline decoration-teal-300">Understand Every Structure.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-textSecondary max-w-2xl font-normal leading-relaxed">
-              Discover human anatomy through interactive 3D exploration, AI-powered flashcards, intelligent quizzes and personalized learning tools designed for students, healthcare professionals and anatomy enthusiasts.
+            <p className="text-base sm:text-lg text-textSecondary leading-relaxed max-w-2xl">
+              Discover human anatomy through interactive 3D exploration, AI-powered flashcards, intelligent quizzes, and personalized learning packs designed for medical students, healthcare professionals, and anatomy enthusiasts.
             </p>
 
-            {/* Quick Generator Input Bar */}
-            <form onSubmit={handleQuickGenerate} className="pt-2 max-w-xl">
-              <div className="flex flex-col sm:flex-row items-center bg-white border border-borderLight rounded-2xl p-2 shadow-card-soft hover:shadow-card-hover transition space-y-2 sm:space-y-0">
-                <div className="flex items-center space-x-2 w-full px-3">
-                  <Search className="w-5 h-5 text-textSecondary" />
-                  <input
-                    type="text"
-                    value={topicInput}
-                    onChange={(e) => setTopicInput(e.target.value)}
-                    placeholder="Enter topic (e.g., Brachial Plexus, Rotator Cuff)..."
-                    className="w-full bg-transparent text-textPrimary placeholder-textSecondary text-sm py-2.5 focus:outline-none"
-                  />
-                </div>
+            {/* Quick Topic Search Box */}
+            <form onSubmit={handleHeroSearchSubmit} className="max-w-xl space-y-3">
+              <div className="relative flex items-center shadow-md rounded-2xl bg-white border border-borderLight overflow-hidden p-1.5 focus-within:border-teal-600 transition">
+                <Search className="w-5 h-5 text-textSecondary ml-3.5 shrink-0" />
+                <input
+                  type="text"
+                  value={heroSearchTopic}
+                  onChange={(e) => setHeroSearchTopic(e.target.value)}
+                  placeholder="Enter topic (e.g. Brachial Plexus, Cranial Nerves, Coronary Circulation)..."
+                  className="w-full px-3 py-2.5 text-textPrimary placeholder-textSecondary text-xs sm:text-sm focus:outline-none bg-transparent"
+                />
                 <button
                   type="submit"
-                  className="w-full sm:w-auto shrink-0 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md transition flex items-center justify-center space-x-2"
+                  className="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs px-5 py-3 rounded-xl transition flex items-center space-x-1.5 shrink-0 shadow-sm"
                 >
                   <Sparkles className="w-4 h-4 text-white" />
                   <span>Generate</span>
                 </button>
               </div>
-            </form>
 
-            {/* Suggested Pills */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="text-xs font-semibold text-textSecondary">Popular Topics:</span>
-              {suggestedTopics.map((topic) => (
-                <button
-                  key={topic}
-                  onClick={() => navigate(`/generate?topic=${encodeURIComponent(topic)}`)}
-                  className="text-xs bg-white hover:bg-teal-50 text-textSecondary hover:text-teal-700 px-3 py-1 rounded-full border border-borderLight transition font-medium shadow-sm"
-                >
-                  {topic}
-                </button>
-              ))}
-            </div>
+              {/* Popular Topic Pills */}
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-textSecondary pt-1">
+                <span className="font-bold text-textPrimary text-[11px] uppercase tracking-wider">Popular Topics:</span>
+                {popularTopics.map((top) => (
+                  <button
+                    type="button"
+                    key={top}
+                    onClick={() => navigate(`/generate?topic=${encodeURIComponent(top)}`)}
+                    className="bg-white border border-borderLight hover:border-teal-500 hover:text-teal-700 text-textSecondary px-2.5 py-1 rounded-full text-[11px] font-medium transition shadow-2xs"
+                  >
+                    {top}
+                  </button>
+                ))}
+              </div>
+            </form>
 
             {/* CTAs */}
             <div className="pt-4 flex flex-col sm:flex-row items-center gap-4">
@@ -166,9 +155,9 @@ export const HomePage: React.FC = () => {
           {/* Hero Right: 3D / Visual Graphic */}
           <div className="lg:col-span-5 relative">
             <div className="bg-white border border-borderLight rounded-3xl p-6 shadow-card-hover space-y-4 text-center">
-              <div className="h-72 w-full rounded-2xl overflow-hidden relative group">
+              <div className="h-72 w-full rounded-2xl overflow-hidden relative group border border-borderLight bg-pageBg">
                 <img
-                  src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800"
+                  src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Coronary_arteries.svg"
                   alt="Anatomy 3D Illustration"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
@@ -249,7 +238,7 @@ export const HomePage: React.FC = () => {
                 key={sys.name}
                 className="bg-white border border-borderLight rounded-2xl overflow-hidden hover:shadow-card-hover transition group flex flex-col justify-between"
               >
-                <div className="h-44 overflow-hidden relative">
+                <div className="h-44 overflow-hidden relative border-b border-borderLight bg-pageBg">
                   <img
                     src={sys.image}
                     alt={sys.name}
@@ -393,9 +382,9 @@ export const HomePage: React.FC = () => {
           {INITIAL_BLOG_POSTS.map((post) => (
             <article key={post.id} className="bg-white border border-borderLight rounded-2xl overflow-hidden hover:shadow-card-hover transition flex flex-col justify-between">
               <div>
-                <div className="h-44 overflow-hidden relative">
+                <div className="h-44 overflow-hidden relative border-b border-borderLight bg-pageBg">
                   <img src={post.imageUrl} alt={post.title} className="w-full h-full object-cover" />
-                  <span className="absolute top-3 left-3 bg-white/95 text-teal-700 text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">
+                  <span className="absolute top-3 left-3 bg-white/95 text-teal-700 text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider border border-borderLight">
                     {post.category}
                   </span>
                 </div>

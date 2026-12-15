@@ -16,7 +16,7 @@ export const CoursesPage: React.FC = () => {
       instructor: 'Dr. Sarah Lin, MD',
       rating: 4.9,
       price: '$49',
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Supraspinatus_muscle_posterior.png',
     },
     {
       id: 'course-2',
@@ -27,7 +27,7 @@ export const CoursesPage: React.FC = () => {
       instructor: 'Dr. Elena Rostova',
       rating: 5.0,
       price: '$59',
-      image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&q=80&w=800',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Brain_human_normal_inferior_view_with_labels_en.svg',
     },
     {
       id: 'course-3',
@@ -38,7 +38,7 @@ export const CoursesPage: React.FC = () => {
       instructor: 'Prof. Marcus Vance',
       rating: 4.8,
       price: '$39',
-      image: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Coronary_arteries.svg',
     },
   ];
 
@@ -66,9 +66,9 @@ export const CoursesPage: React.FC = () => {
         {courses.map((c) => (
           <div key={c.id} className="bg-white border border-borderLight rounded-3xl overflow-hidden hover:shadow-card-hover transition flex flex-col justify-between">
             <div>
-              <div className="h-48 overflow-hidden relative">
+              <div className="h-48 overflow-hidden relative bg-pageBg border-b border-borderLight">
                 <img src={c.image} alt={c.title} className="w-full h-full object-cover" />
-                <span className="absolute top-3 right-3 bg-white/90 text-brandTeal text-[10px] font-extrabold px-2.5 py-1 rounded-md">
+                <span className="absolute top-3 right-3 bg-white/90 text-brandTeal text-[10px] font-extrabold px-2.5 py-1 rounded-md border border-borderLight">
                   {c.level}
                 </span>
               </div>

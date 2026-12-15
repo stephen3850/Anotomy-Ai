@@ -73,7 +73,7 @@ export const BlogPostPage: React.FC = () => {
             <h4 className="font-bold uppercase tracking-wider text-textPrimary">Verified Educational References</h4>
             <ul className="list-disc list-inside space-y-1">
               {post.references.map((ref, idx) => (
-                <li key={idx}>{ref}</li>
+                <li key={idx}><strong>{ref.title}</strong> — {ref.authors} ({ref.year})</li>
               ))}
             </ul>
           </div>
@@ -86,14 +86,14 @@ export const BlogPostPage: React.FC = () => {
           </div>
           <h3 className="text-xl font-extrabold text-textPrimary">Turn What You've Learned Into Flashcards</h3>
           <p className="text-xs sm:text-sm text-textSecondary max-w-md mx-auto">
-            Generate an interactive AI flashcard deck for <strong>{post.topicToGenerate}</strong> in seconds.
+            Generate an interactive AI flashcard deck for <strong>{post.topicToGenerate || post.title}</strong> in seconds.
           </p>
           <button
-            onClick={() => navigate(`/generate?topic=${encodeURIComponent(post.topicToGenerate)}`)}
+            onClick={() => navigate(`/generate?topic=${encodeURIComponent(post.topicToGenerate || post.title)}`)}
             className="bg-brandTeal hover:bg-brandTeal-600 text-white font-bold text-xs px-8 py-3.5 rounded-xl shadow-md transition inline-flex items-center space-x-2"
           >
             <Sparkles className="w-4 h-4" />
-            <span>Generate Flashcards for {post.topicToGenerate}</span>
+            <span>Generate Flashcards for {post.topicToGenerate || post.title}</span>
           </button>
         </div>
       </div>

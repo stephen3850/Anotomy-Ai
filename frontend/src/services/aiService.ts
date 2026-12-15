@@ -327,6 +327,6 @@ export function generateStructuredAnatomyDeck(config: GeneratorConfig): Deck {
     tags: [config.bodySystem, 'AI Generated', config.difficulty],
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-    coverImageUrl: generatedCards[0]?.imageUrl || 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=800',
+    coverImageUrl: generatedCards[0]?.imageUrl || 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Coronary_arteries.svg',
   };
 }

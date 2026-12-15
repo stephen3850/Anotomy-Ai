@@ -9,7 +9,7 @@ export interface IllustrationAsset {
   view: string;
   url?: string;
   thumbnailUrl?: string;
-  source: 'OpenStax Medical Atlas' | 'Wikimedia Commons' | 'Z-Anatomy 3D' | 'Cloudflare Workers AI';
+  source: 'OpenStax Medical Atlas' | 'Wikimedia Commons' | 'BodyParts3D' | 'Cloudflare Workers AI';
   attribution: string;
   license: string;
   isVerified: boolean;
@@ -18,7 +18,7 @@ export interface IllustrationAsset {
 
 /**
  * 100% Stock-Photo-Free Curated Anatomical Vector & Diagram Catalogue
- * Only contains verified medical diagrams (Wikimedia Commons & OpenStax Anatomy 2e)
+ * Only contains verified medical diagrams with accredited licenses (Wikimedia Commons, OpenStax 2e, BodyParts3D)
  */
 export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
   // CRANIAL NERVES (CN I - XII)
@@ -28,7 +28,7 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     structureName: 'Trigeminal nerve (CN V)',
     bodySystem: 'Nervous',
     region: 'Head & Neck',
-    view: 'Lateral Cranial View',
+    view: 'Lateral Cranial & Trigeminal Branches',
     url: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Brain_human_normal_inferior_view_with_labels_en.svg',
     source: 'Wikimedia Commons',
     attribution: 'Patrick J. Lynch, medical illustrator / CC BY 2.5',
@@ -42,7 +42,7 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     structureName: 'Trigeminal nerve (CN V)',
     bodySystem: 'Nervous',
     region: 'Head & Neck',
-    view: 'Trigeminal Branches V1-V3',
+    view: 'Trigeminal Divisions V1-V3',
     url: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Brain_human_normal_inferior_view_with_labels_en.svg',
     source: 'Wikimedia Commons',
     attribution: 'Patrick J. Lynch, medical illustrator / CC BY 2.5',
@@ -59,7 +59,7 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     view: 'Facial Motor Nerve Branches',
     url: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Head_facial_nerve_branches.svg',
     source: 'Wikimedia Commons',
-    attribution: 'Henry Vandyke Carter / Public Domain (Gray\'s Anatomy)',
+    attribution: 'Henry Vandyke Carter / Public Domain (Gray\'s Anatomy 1918, Plate 781)',
     license: 'Public Domain',
     isVerified: true,
     status: 'verified_asset',
@@ -73,7 +73,7 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     view: 'Facial Motor Nerve Branches',
     url: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Head_facial_nerve_branches.svg',
     source: 'Wikimedia Commons',
-    attribution: 'Henry Vandyke Carter / Public Domain (Gray\'s Anatomy)',
+    attribution: 'Henry Vandyke Carter / Public Domain (Gray\'s Anatomy 1918, Plate 781)',
     license: 'Public Domain',
     isVerified: true,
     status: 'verified_asset',
@@ -87,8 +87,8 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     view: 'Carotid Sheath & Parasympathetic Pathway',
     url: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Vagus_nerve.svg',
     source: 'OpenStax Medical Atlas',
-    attribution: 'OpenStax Anatomy and Physiology 2e / CC BY 4.0',
-    license: 'CC BY 4.0',
+    attribution: 'OpenStax Anatomy and Physiology 2e / Rice University (CC BY-NC-SA 4.0)',
+    license: 'CC BY-NC-SA 4.0',
     isVerified: true,
     status: 'verified_asset',
   },
@@ -101,8 +101,8 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     view: 'Carotid Sheath & Parasympathetic Pathway',
     url: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Vagus_nerve.svg',
     source: 'OpenStax Medical Atlas',
-    attribution: 'OpenStax Anatomy and Physiology 2e / CC BY 4.0',
-    license: 'CC BY 4.0',
+    attribution: 'OpenStax Anatomy and Physiology 2e / Rice University (CC BY-NC-SA 4.0)',
+    license: 'CC BY-NC-SA 4.0',
     isVerified: true,
     status: 'verified_asset',
   },
@@ -114,9 +114,9 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     region: 'Head & Neck',
     view: 'Optic Chiasm & Visual Pathway',
     url: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/Human_optic_nerve_diagram.svg',
-    source: 'Wikimedia Commons',
-    attribution: 'OpenStax Anatomy 2e / CC BY 4.0',
-    license: 'CC BY 4.0',
+    source: 'OpenStax Medical Atlas',
+    attribution: 'OpenStax Anatomy and Physiology 2e / Rice University (CC BY-NC-SA 4.0)',
+    license: 'CC BY-NC-SA 4.0',
     isVerified: true,
     status: 'verified_asset',
   },
@@ -129,8 +129,8 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     view: 'Extraocular Muscle Innervation',
     url: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Extraocular_muscles_and_nerves.svg',
     source: 'OpenStax Medical Atlas',
-    attribution: 'OpenStax Anatomy and Physiology 2e / CC BY 4.0',
-    license: 'CC BY 4.0',
+    attribution: 'OpenStax Anatomy and Physiology 2e / Rice University (CC BY-NC-SA 4.0)',
+    license: 'CC BY-NC-SA 4.0',
     isVerified: true,
     status: 'verified_asset',
   },
@@ -144,9 +144,9 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     region: 'Upper Limb',
     view: 'Posterior Scapular View',
     url: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Supraspinatus_muscle_posterior.png',
-    source: 'Wikimedia Commons',
-    attribution: 'BodyParts3D / CC BY-SA 2.1 JP',
-    license: 'CC BY-SA 2.1',
+    source: 'BodyParts3D',
+    attribution: 'BodyParts3D, © DBCLS (Database Center for Life Science) / CC BY 4.0',
+    license: 'CC BY 4.0',
     isVerified: true,
     status: 'verified_asset',
   },
@@ -158,9 +158,9 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     region: 'Upper Limb',
     view: 'Posterior Scapular View',
     url: 'https://upload.wikimedia.org/wikipedia/commons/0/07/Infraspinatus_muscle_posterior.png',
-    source: 'Wikimedia Commons',
-    attribution: 'BodyParts3D / CC BY-SA 2.1 JP',
-    license: 'CC BY-SA 2.1',
+    source: 'BodyParts3D',
+    attribution: 'BodyParts3D, © DBCLS (Database Center for Life Science) / CC BY 4.0',
+    license: 'CC BY 4.0',
     isVerified: true,
     status: 'verified_asset',
   },
@@ -172,9 +172,9 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     region: 'Upper Limb',
     view: 'Posterior Scapular View',
     url: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Teres_minor_muscle_posterior.png',
-    source: 'Wikimedia Commons',
-    attribution: 'BodyParts3D / CC BY-SA 2.1 JP',
-    license: 'CC BY-SA 2.1',
+    source: 'BodyParts3D',
+    attribution: 'BodyParts3D, © DBCLS (Database Center for Life Science) / CC BY 4.0',
+    license: 'CC BY 4.0',
     isVerified: true,
     status: 'verified_asset',
   },
@@ -186,9 +186,9 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     region: 'Upper Limb',
     view: 'Anterior Scapular View',
     url: 'https://upload.wikimedia.org/wikipedia/commons/e/e3/Subscapularis_muscle_anterior.png',
-    source: 'Wikimedia Commons',
-    attribution: 'BodyParts3D / CC BY-SA 2.1 JP',
-    license: 'CC BY-SA 2.1',
+    source: 'BodyParts3D',
+    attribution: 'BodyParts3D, © DBCLS (Database Center for Life Science) / CC BY 4.0',
+    license: 'CC BY 4.0',
     isVerified: true,
     status: 'verified_asset',
   },
@@ -203,8 +203,8 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     view: 'Anterior Cardiac View',
     url: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Coronary_arteries.svg',
     source: 'OpenStax Medical Atlas',
-    attribution: 'OpenStax Anatomy and Physiology 2e / CC BY 4.0',
-    license: 'CC BY 4.0',
+    attribution: 'OpenStax Anatomy and Physiology 2e / Rice University (CC BY-NC-SA 4.0)',
+    license: 'CC BY-NC-SA 4.0',
     isVerified: true,
     status: 'verified_asset',
   },
@@ -217,8 +217,8 @@ export const ANATOMICAL_ASSET_CATALOGUE: Record<string, IllustrationAsset> = {
     view: 'Anterior/Posterior Cardiac View',
     url: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Coronary_arteries.svg',
     source: 'OpenStax Medical Atlas',
-    attribution: 'OpenStax Anatomy and Physiology 2e / CC BY 4.0',
-    license: 'CC BY 4.0',
+    attribution: 'OpenStax Anatomy and Physiology 2e / Rice University (CC BY-NC-SA 4.0)',
+    license: 'CC BY-NC-SA 4.0',
     isVerified: true,
     status: 'verified_asset',
   },
@@ -245,8 +245,8 @@ export function isStockPhotoUrl(url?: string): boolean {
 
 /**
  * THREE-LEVEL ANATOMICAL SELECTION ENGINE
- * Level 1: Verified Anatomical Asset Catalogue (Wikimedia Commons / OpenStax Medical Vector Atlas)
- * Level 2: 3D Anatomical Model Snapshot
+ * Level 1: Verified Anatomical Asset Catalogue (Wikimedia Commons / OpenStax Medical Vector Atlas / BodyParts3D)
+ * Level 2: 3D Anatomical Model Viewport Snapshot
  * Level 3: AI-Generated Anatomical Illustration (Cloudflare Workers AI)
  * Honest State: Returns url: undefined if all levels fail or if stock photo is detected.
  */
