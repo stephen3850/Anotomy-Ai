@@ -31,6 +31,7 @@ const DailyChallengePage = lazy(() => import('./pages/DailyChallengePage').then(
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })));
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const AdminBlogPage = lazy(() => import('./pages/AdminBlogPage').then((m) => ({ default: m.AdminBlogPage })));
+const SystemHealthPage = lazy(() => import('./pages/SystemHealthPage').then((m) => ({ default: m.SystemHealthPage })));
 
 const LoadingFallback = () => (
   <div className="min-h-[400px] flex items-center justify-center space-x-2 text-teal-700 font-bold text-sm">
@@ -148,6 +149,14 @@ export const App: React.FC = () => {
             element={
               <Suspense fallback={<LoadingFallback />}>
                 <AdminBlogPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="admin/system-health"
+            element={
+              <Suspense fallback={<LoadingFallback />}>
+                <SystemHealthPage />
               </Suspense>
             }
           />

@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { Shield, Users, Layers, AlertTriangle, DollarSign, CheckCircle2, Cpu, RefreshCw, Key, Settings } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Shield, Users, Layers, AlertTriangle, DollarSign, CheckCircle2, Cpu, RefreshCw, Key, Settings, Server } from 'lucide-react';
 
 export const AdminPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'content' | 'ai-providers' | 'users'>('content');
+  const [activeTab, setActiveTab] = useState<'content' | 'ai-providers'>('content');
   const [reviewFilter, setReviewFilter] = useState<'All' | 'AI Generated' | 'Under Review' | 'Approved'>('AI Generated');
   const [testingProvider, setTestingProvider] = useState<string | null>(null);
 
-  const [aiProviders, setAiProviders] = useState([
+  const [aiProviders] = useState([
     { name: 'Google Gemini API', key: 'GEMINI_API_KEY', model: 'gemini-1.5-flash', status: 'Connected', priority: 'Primary (Free 15 RPM)' },
     { name: 'Groq API', key: 'GROQ_API_KEY', model: 'llama3-8b-8192', status: 'Connected', priority: 'Fallback (Free 30 RPM)' },
     { name: 'OpenRouter API', key: 'OPENROUTER_API_KEY', model: 'meta-llama/llama-3-8b-instruct:free', status: 'Connected', priority: 'Secondary Fallback' },
@@ -30,13 +31,23 @@ export const AdminPage: React.FC = () => {
   return (
     <div className="space-y-8 py-4 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="space-y-2">
-        <div className="inline-flex items-center space-x-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 px-3 py-1 rounded-full text-xs font-semibold">
-          <Shield className="w-3.5 h-3.5" />
-          <span>System Administration</span>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="space-y-2">
+          <div className="inline-flex items-center space-x-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 px-3 py-1 rounded-full text-xs font-semibold">
+            <Shield className="w-3.5 h-3.5" />
+            <span>System Administration</span>
+          </div>
+          <h1 className="text-3xl font-extrabold text-white">Administration & AI Gateway</h1>
+          <p className="text-xs text-slate-400">Review AI-generated content, configure multi-provider gateways, and monitor API spending quotas.</p>
         </div>
-        <h1 className="text-3xl font-extrabold text-white">Administration & AI Gateway</h1>
-        <p className="text-xs text-slate-400">Review AI-generated content, configure multi-provider gateways, and monitor API spending quotas.</p>
+
+        <Link
+          to="/admin/system-health"
+          className="bg-turquoise-500 hover:bg-turquoise-400 text-navy-900 font-bold text-xs px-4 py-2.5 rounded-xl shadow-md transition flex items-center space-x-1.5"
+        >
+          <Server className="w-4 h-4" />
+          <span>System Health Dashboard</span>
+        </Link>
       </div>
 
       {/* Tabs */}
