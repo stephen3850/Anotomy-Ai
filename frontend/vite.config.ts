@@ -24,5 +24,15 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
     chunkSizeWarningLimit: 1600,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-three': ['three', '@react-three/fiber', '@react-three/drei'],
+          'vendor-recharts': ['recharts'],
+          'vendor-pdf': ['jspdf', 'html2canvas'],
+        },
+      },
+    },
   },
 });
